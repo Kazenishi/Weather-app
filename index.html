@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Météo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <div class="card">
+        <div class="toolbar">
+          <button
+            type="button"
+            id="themeToggle"
+            class="icon-btn"
+            data-i18n-aria="toolbar.theme"
+            aria-label="Changer de thème"
+          >
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" fill="currentColor" />
+              <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <line x1="12" y1="2.5" x2="12" y2="5" />
+                <line x1="12" y1="19" x2="12" y2="21.5" />
+                <line x1="2.5" y1="12" x2="5" y2="12" />
+                <line x1="19" y1="12" x2="21.5" y2="12" />
+                <line x1="4.9" y1="4.9" x2="6.7" y2="6.7" />
+                <line x1="17.3" y1="17.3" x2="19.1" y2="19.1" />
+                <line x1="4.9" y1="19.1" x2="6.7" y2="17.3" />
+                <line x1="17.3" y1="6.7" x2="19.1" y2="4.9" />
+              </g>
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M20.4 14.7a8.6 8.6 0 0 1-10.1-10c.1-.5-.4-.9-.9-.7a9.3 9.3 0 1 0 11.7 11.6c.2-.5-.3-1-.7-.9Z"
+              />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="unitToggle"
+            class="pill-btn"
+            data-unit="metric"
+            data-i18n-aria="toolbar.unit"
+            aria-pressed="false"
+            aria-label="Changer l'unité de température"
+          >
+            <span class="unit-c">°C</span><span class="pill-sep">/</span
+            ><span class="unit-f">°F</span>
+          </button>
+
+          <button
+            type="button"
+            id="langToggle"
+            class="pill-btn"
+            data-i18n-aria="toolbar.lang"
+            aria-label="Changer de langue"
+          >
+            <span class="lang-fr">FR</span><span class="pill-sep">/</span
+            ><span class="lang-en">EN</span>
+          </button>
+        </div>
+
+        <form class="search" id="searchForm" role="search">
+          <label for="cityInput" class="sr-only" data-i18n="search.label"
+            >Nom de la ville</label
+          >
+          <input
+            type="text"
+            id="cityInput"
+            data-i18n-placeholder="search.placeholder"
+            placeholder="Entrez le nom de la ville"
+            spellcheck="false"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="geoBtn"
+            class="icon-btn icon-btn--pin"
+            data-i18n-aria="search.geo"
+            aria-label="Utiliser ma position"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2Z"
+              />
+            </svg>
+          </button>
+          <button
+            type="submit"
+            class="icon-btn"
+            data-i18n-aria="search.submit"
+            aria-label="Rechercher"
+          >
+            <img src="./images/search.png" alt="" />
+          </button>
+        </form>
+
+        <p class="status" id="statusMsg" role="status" aria-live="polite"></p>
+
+        <div class="error" id="errorMsg" role="alert">
+          <p id="errorText" data-i18n="error.notFound">Ville non trouvée</p>
+        </div>
+
+        <section class="weather" id="weatherSection" aria-live="polite">
+          <img
+            src="./images/clear.png"
+            class="weather-icon"
+            id="weatherIcon"
+            alt=""
+          />
+          <h1 class="temp" id="temp">--°</h1>
+          <p class="feels-like" id="feelsLike"></p>
+          <h2 class="city" id="cityName">—</h2>
+          <p class="description" id="description"></p>
+
+          <div class="details">
+            <div class="col">
+              <img src="./images/humidity.png" alt="" />
+              <div>
+                <p class="humidity" id="humidity">--%</p>
+                <p data-i18n="weather.humidity">Humidité</p>
+              </div>
+            </div>
+
+            <div class="col">
+              <img src="./images/wind.png" alt="" />
+              <div>
+                <p class="wind" id="wind">-- km/h</p>
+                <p data-i18n="weather.wind">Vent</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="forecast-label" id="forecastLabel" data-i18n="weather.forecast">
+            Prévisions sur 5 jours
+          </h3>
+          <div class="forecast" id="forecast"></div>
+        </section>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
